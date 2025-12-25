@@ -1,0 +1,39 @@
+<!doctype html> 
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tic-Tac-Toe - Jarren</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<h1 id="header"style="text-align: center">Tic-Tac-Toe</h1>
+
+<br>
+<br>
+<br>
+<br>
+  <div class="button-grid" id="buttongrid">
+    <button id="button1" onclick="turn(this)"></button>
+    <button id="button2" onclick="turn(this)"></button>
+    <button id="button3" onclick="turn(this)"></button>
+    <button id="button4" onclick="turn(this)"></button>
+    <button id="button5" onclick="turn(this)"></button>
+    <button id="button6" onclick="turn(this)"></button>
+    <button id="button7" onclick="turn(this)"></button>
+    <button id="button8" onclick="turn(this)"></button>
+    <button id="button9" onclick="turn(this)"></button>
+  </div>
+<p id="playerTurn">Turn: X</p> 
+<p id="XScore">X Score: 0</p> 
+<p id="OScore">O Score: 0</p>
+<p id="Tie">Ties: 0</p>
+<br>
+<hr>
+<button id="newGame" onclick="reset()">Reset game</button>
+
+
+<a href="../Homepage/index.html" class="button-link" id="homelink">Go to homepage</a>
+<script src="tictactoe.js"></script>
+</body>
+</html>

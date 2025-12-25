@@ -1,0 +1,63 @@
+/* Page setup */
+body {
+  font-family: Arial, sans-serif;
+  background-color: lightblue;
+  margin: 0;
+  padding: 0;
+
+  /* center everything */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title spacing */
+h1 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+/* Tic-Tac-Toe grid */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+
+  width: 300px;        /* board size */
+  margin-bottom: 20px;
+}
+
+/* Individual squares */
+.button-grid button {
+  aspect-ratio: 1 / 1;     /* makes perfect squares */
+  font-size: 48px;
+  font-weight: bold;
+  cursor: pointer;
+
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.2s;
+}
+
+/* Hover effect */
+.button-grid button:hover {
+  background-color: #ddd;
+}
+
+/* Info text */
+p {
+  font-size: 18px;
+  margin: 5px;
+}
+#homelink {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+

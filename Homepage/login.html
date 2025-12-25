@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login System</title>
+</head>
+<body>
+
+  <h2>Register</h2>
+  <input id="regUser" placeholder="Username">
+  <input id="regPass" type="password" placeholder="Password">
+  <button onclick="register()">Register</button>
+
+  <h2>Login</h2>
+  <input id="logUser" placeholder="Username">
+  <input id="logPass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <h3 id="status"></h3>
+
+  <button onclick="addWin()">Add Win</button>
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    // Load users or create empty object
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+    let currentUser = localStorage.getItem("currentUser");
+
+    if (currentUser) {
+      document.getElementById("status").textContent =
+        "Welcome back " + currentUser +
+        " | Wins: " + users[currentUser].wins;
+    }
+
+    function register() {
+      let user = regUser.value;
+      let pass = regPass.value;
+
+      if (users[user]) {
+        status.textContent = "User already exists";
+        return;
+      }
+
+      users[user] = {
+        password: pass,
+        wins: 0
+      };
+
+      localStorage.setItem("users", JSON.stringify(users));
+      status.textContent = "Registered successfully";
+    }
+
+    function login() {
+      let user = logUser.value;
+      let pass = logPass.value;
+
+      if (!users[user] || users[user].password !== pass) {
+        status.textContent = "Wrong username or password";
+        return;
+      }
+
+      localStorage.setItem("currentUser", user);
+      status.textContent =
+        "Logged in as " + user + " | Wins: " + users[user].wins;
+    }
+
+    function addWin() {
+      if (!currentUser) return;
+
+      users[currentUser].wins++;
+      localStorage.setItem("users", JSON.stringify(users));
+
+      status.textContent =
+        "Logged in as " + currentUser +
+        " | Wins: " + users[currentUser].wins;
+    }
+
+    function logout() {
+      localStorage.removeItem("currentUser");
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>
